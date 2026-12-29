@@ -44,6 +44,8 @@ type chatRequest struct {
 	Messages    []chatMessage `json:"messages"`
 	Temperature float64       `json:"temperature"`
 	MaxTokens   int           `json:"max_tokens"`
+	// ReasoningEffort is only sent for reasoning models; others may reject it.
+	ReasoningEffort string `json:"reasoning_effort,omitempty"`
 }
 
 type chatResponse struct {
@@ -56,7 +58,7 @@ type chatResponse struct {
 }
 
 // Generate posts the conversation to the configured endpoint. Sampling matches
-// the local provider: temperature 0.1, 220 token ceiling. Prior turns travel
+// the local provider: temperature 0.1, 220 token ceiling (more for gpt-oss). Prior turns travel
 // as real chat messages, so buildSystemPrompt gets nothing to fold in.
 func (c *cloud) Generate(messages []Message) (string, error) {
 	if _, _, err := currentInstruction(messages); err != nil {
@@ -69,12 +71,19 @@ func (c *cloud) Generate(messages []Message) (string, error) {
 		chat = append(chat, chatMessage{Role: msg.Role, Content: msg.Content})
 	}
 
-	body, err := json.Marshal(chatRequest{
+	request := chatRequest{
 		Model:       c.cfg.Model,
 		Messages:    chat,
 		Temperature: 0.1,
 		MaxTokens:   220,
-	})
+	}
+	// gpt-oss spends max_tokens on hidden reasoning before it writes the reply,
+	// so the usual ceiling can leave the reply empty.
+	if strings.Contains(c.cfg.Model, "gpt-oss") {
+		request.MaxTokens = 1024
+		request.ReasoningEffort = "low"
+	}
+	body, err := json.Marshal(request)
 	if err != nil {
 		return "", err
 	}
@@ -114,7 +123,11 @@ func (c *cloud) Generate(messages []Message) (string, error) {
 		return "", fmt.Errorf("%s returned no choices", c.cfg.Provider)
 	}
 
-	return formatReply(parsed.Choices[0].Message.Content), nil
+	reply := formatReply(parsed.Choices[0].Message.Content)
+	if reply == "" {
+		return "", fmt.Errorf("%s returned an empty reply", c.cfg.Provider)
+	}
+	return reply, nil
 }
 
 func truncate(s string, n int) string {

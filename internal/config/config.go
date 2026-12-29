@@ -57,6 +57,13 @@ type Preset struct {
 
 // Presets are the known cloud providers, keyed by config Provider value.
 var Presets = map[string]Preset{
+	"groq": {
+		Label:        "Groq",
+		BaseURL:      "https://api.groq.com/openai/v1",
+		DefaultModel: "openai/gpt-oss-120b",
+		EnvKey:       "GROQ_API_KEY",
+		KeysURL:      "https://console.groq.com/keys",
+	},
 	"mistral": {
 		Label:        "Mistral",
 		BaseURL:      "https://api.mistral.ai/v1",
@@ -64,17 +71,10 @@ var Presets = map[string]Preset{
 		EnvKey:       "MISTRAL_API_KEY",
 		KeysURL:      "https://console.mistral.ai/api-keys",
 	},
-	"groq": {
-		Label:        "Groq",
-		BaseURL:      "https://api.groq.com/openai/v1",
-		DefaultModel: "llama-3.3-70b-versatile",
-		EnvKey:       "GROQ_API_KEY",
-		KeysURL:      "https://console.groq.com/keys",
-	},
 	"openrouter": {
 		Label:        "OpenRouter",
 		BaseURL:      "https://openrouter.ai/api/v1",
-		DefaultModel: "mistralai/devstral-small-2505:free",
+		DefaultModel: "openrouter/free",
 		EnvKey:       "OPENROUTER_API_KEY",
 		KeysURL:      "https://openrouter.ai/keys",
 	},
@@ -230,5 +230,5 @@ func (c Config) Resolve() (Config, error) {
 
 // KnownCloudProviders lists cloud preset names in a stable order for messages.
 func KnownCloudProviders() string {
-	return "mistral, groq, openrouter, cerebras, custom"
+	return "groq, mistral, openrouter, cerebras, custom"
 }

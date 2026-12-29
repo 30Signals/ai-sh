@@ -110,7 +110,7 @@ if [ -z "$BACKEND" ]; then
     echo ""
     echo "Where should ai-sh run the model?"
     echo "  1) Local - llama.cpp on this machine, offline, no API key (~1GB download)"
-    echo "  2) Cloud - Mistral, Groq, OpenRouter, Cerebras, or any OpenAI-compatible API"
+    echo "  2) Cloud - Groq, Mistral, OpenRouter, Cerebras, or any OpenAI-compatible API"
     echo ""
     BACKEND_CHOICE="$(ask 'Enter choice [1-2] (default: 1): ')"
     case "${BACKEND_CHOICE:-1}" in
