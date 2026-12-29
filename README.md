@@ -72,13 +72,13 @@ curl -fsSL .../install.sh | AI_SH_BACKEND=cloud bash
 
 ## Cloud models
 
-Any OpenAI-compatible chat-completions endpoint works. These have presets — several offer free tiers:
+Groq with `openai/gpt-oss-120b` is the recommended default. Any OpenAI-compatible chat-completions endpoint works. These have presets — several offer free tiers:
 
 | Provider | Default model | API key |
 |----------|---------------|---------|
+| `groq` | `openai/gpt-oss-120b` | [console.groq.com](https://console.groq.com/keys) |
 | `mistral` | `devstral-medium-latest` | [console.mistral.ai](https://console.mistral.ai/api-keys) |
-| `groq` | `llama-3.3-70b-versatile` | [console.groq.com](https://console.groq.com/keys) |
-| `openrouter` | `mistralai/devstral-small-2505:free` | [openrouter.ai](https://openrouter.ai/keys) |
+| `openrouter` | `openrouter/free` | [openrouter.ai](https://openrouter.ai/keys) |
 | `cerebras` | `llama-3.3-70b` | [cloud.cerebras.ai](https://cloud.cerebras.ai/platform) |
 | `custom` | — | your own endpoint (`base_url`) |
 
@@ -91,8 +91,8 @@ Selection is saved to `~/.ai-sh/config.json` (mode `0600`):
 
 ```json
 {
-  "provider": "mistral",
-  "model": "devstral-medium-latest",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
   "api_key": "..."
 }
 ```
@@ -108,7 +108,7 @@ export AI_SH_PROVIDER=mistral   # also: AI_SH_MODEL, AI_SH_BASE_URL, AI_SH_API_K
 ```
 
 If `api_key` is empty, ai-sh falls back to the provider's usual variable —
-`MISTRAL_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CEREBRAS_API_KEY`.
+`GROQ_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `CEREBRAS_API_KEY`.
 
 ## Usage
 

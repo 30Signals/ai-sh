@@ -13,7 +13,7 @@ import (
 )
 
 // cloudOrder fixes the menu order; config.Presets is a map.
-var cloudOrder = []string{"mistral", "groq", "openrouter", "cerebras", "custom"}
+var cloudOrder = []string{"groq", "mistral", "openrouter", "cerebras", "custom"}
 
 // runSetup asks which backend to use and writes ~/.ai-sh/config.json.
 func runSetup() error {
